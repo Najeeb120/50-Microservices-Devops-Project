@@ -15,7 +15,3 @@ parameters:
   type: gp3
   encrypted: "true"
 {{- end }}
-
-
-
-
