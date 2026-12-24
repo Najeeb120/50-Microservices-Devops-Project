@@ -5,14 +5,14 @@ kind: ClusterConfig
 metadata:
   name: railshack
   region: us-east-1
-  version: "1.31" 
+  version: "1.32" 
   tags:
     project: railshack 
     owner: najeeb
 
 vpc:
   nat:
-    gateway: Disable # Saves ~$32/month by avoiding NAT Gateways
+    gateway: Disable 
 
 iam:
   withOIDC: true
@@ -42,4 +42,4 @@ managedNodeGroups:
     desiredCapacity: 2
     minSize: 1
     maxSize: 3
-    privateNetworking: false # Allows pulling images from GHCR without needing a NAT Gateway
+    privateNetworking: false 
