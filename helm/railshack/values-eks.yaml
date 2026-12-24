@@ -1,6 +1,7 @@
 app:
   environment: production
   clusterName: railshack # Updated to match your EKS cluster name in us-east-1
+
 defaults:
   replicas: 1 # Changed from 2 to 1 (52 pods total) to fit on 2x t3.medium nodes at minimal cost
   pdb:
@@ -13,16 +14,19 @@ defaults:
     limits:
       cpu: 250m
       memory: 128Mi
+
 access:
   mode: alb-ingress # domain + HTTPS certificate come from CD (GitHub variables APP_DOMAIN, ACM_CERT_ARN)
 
 # PostgreSQL gets an encrypted gp3 EBS volume through Standard EKS's aws-ebs-csi-driver add-on.
 postgres:
+  enabled: true
   storage:
     className: railshack-ebs
     createEBSClass: true
   metrics:
     enabled: true # postgres_exporter sidecar
+
 redis:
   metrics:
     enabled: true # redis_exporter sidecar
@@ -36,4 +40,3 @@ prometheusRules:
   enabled: true
 grafanaIngress:
   enabled: true
-

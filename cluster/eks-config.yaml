@@ -35,11 +35,15 @@ addons:
   - name: aws-ebs-csi-driver
   - name: metrics-server
 
+
 managedNodeGroups:
   - name: worker-nodes
-    instanceTypes: ["t3.medium"] # AWS picks the single cheapest Spot option (~$0.022/hr)
-    spot: false
+    instanceType: t3.medium
     desiredCapacity: 2
     minSize: 1
-    maxSize: 3
-    privateNetworking: false 
+    maxSize: 2
+    privateNetworking: false
+    subnets:
+      - subnet-056ca13fcdf662bf2 # us-east-1f (Public)
+      - subnet-0616a8226d0603213 # us-east-1d (Public)
+
