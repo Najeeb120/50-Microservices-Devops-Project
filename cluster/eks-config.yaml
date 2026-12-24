@@ -36,9 +36,9 @@ addons:
   - name: metrics-server
 
 managedNodeGroups:
-  - name: spot-workers
-    instanceTypes: ["t3a.large", "t3.large"] # AWS picks the single cheapest Spot option (~$0.022/hr)
-    spot: true
+  - name: worker-nodes
+    instanceTypes: ["t3.medium"] # AWS picks the single cheapest Spot option (~$0.022/hr)
+    spot: false
     desiredCapacity: 2
     minSize: 1
     maxSize: 3
