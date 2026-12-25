@@ -1,18 +1,17 @@
-
 apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 
 metadata:
   name: railshack
   region: us-east-1
-  version: "1.32" 
+  version: "1.32"
   tags:
-    project: railshack 
+    project: railshack
     owner: najeeb
 
 vpc:
   nat:
-    gateway: Disable 
+    gateway: Disable
 
 iam:
   withOIDC: true
@@ -30,11 +29,16 @@ iam:
 
 addons:
   - name: vpc-cni
+    configurationValues: |-
+      env:
+        ENABLE_PREFIX_DELEGATION: "true"
+        WARM_PREFIX_TARGET: "1"
   - name: coredns
   - name: kube-proxy
   - name: aws-ebs-csi-driver
+    wellKnownPolicies:
+      ebsCSIController: true
   - name: metrics-server
-
 
 managedNodeGroups:
   - name: worker-nodes
@@ -43,7 +47,3 @@ managedNodeGroups:
     minSize: 1
     maxSize: 2
     privateNetworking: false
-    subnets:
-      - subnet-056ca13fcdf662bf2 # us-east-1f (Public)
-      - subnet-0616a8226d0603213 # us-east-1d (Public)
-
